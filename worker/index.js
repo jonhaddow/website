@@ -4,16 +4,20 @@ const HOST = "jon.haddow.me";
 const REDIRECT_HOSTS = new Set(["haddow.me", "www.haddow.me"]);
 
 const HEADERS = {
+  "Content-Security-Policy":
+    "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "X-Frame-Options": "DENY",
-  "X-XSS-Protection": "1; mode=block",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "same-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (REDIRECT_HOSTS.has(url.hostname)) {
+      url.protocol = "https:";
       url.hostname = HOST;
       return Response.redirect(url.toString(), 301);
     }
