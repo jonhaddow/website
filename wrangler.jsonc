@@ -15,5 +15,8 @@
     { "pattern": "www.haddow.me", "custom_domain": true },
   ],
   "workers_dev": false,
+  "observability": {
+    "enabled": true,
+  },
   "preview_urls": false,
 }
