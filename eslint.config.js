@@ -13,5 +13,4 @@ export default defineConfig(
     files: ["worker/**/*.js"],
     languageOptions: { globals: globals.serviceworker },
   },
-  { files: ["**/*.cjs"], languageOptions: { globals: globals.node } },
 );
